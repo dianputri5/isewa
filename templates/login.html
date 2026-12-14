@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon, logo %}
+{% block title %}Login{% endblock %}
+{% block flashes %}{% endblock %}
+{% block content %}
+<div class="auth">
+  <div class="auth-art" aria-hidden="true">
+    <img src="{{ url_for('static', filename='img/phone-art.svg') }}" alt="" width="610" height="640">
+  </div>
+  <div class="auth-side">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}" role="alert">{{ icon('alert-circle' if category == 'error' else ('check' if category == 'ok' else 'info')) }}<span>{{ message }}</span></div>
+    {% endfor %}
+    <section class="login">
+      <div class="login-brand">{{ logo() }}<h1>iSewa</h1></div>
+      <p class="login-title">Sistem Sewa iPhone</p>
+      <p class="muted small">Masuk untuk melanjutkan</p>
+      <form method="post" class="stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="field">
+          <span class="sr">Username</span>{{ icon('user') }}
+          <input name="username" placeholder="Username" maxlength="50" autocomplete="username" required autofocus>
+        </label>
+        <label class="field">
+          <span class="sr">Password</span>{{ icon('lock') }}
+          <input type="password" name="password" placeholder="Password" maxlength="128" autocomplete="current-password" required>
+        </label>
+        <button class="btn-pill">{{ icon('arrow') }}<span>Masuk</span></button>
+      </form>
+      <p class="muted small note">Akun dikunci 15 menit setelah 5 kali gagal. Semua percobaan login dicatat.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Form Unit{% endblock %}
+{% block content %}
+<h1>{{ 'Ubah' if unit else 'Tambah' }} unit iPhone</h1>
+<form method="post" class="panel stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% set f = request.form %}
+  <label>Kode unit <input name="code" maxlength="20" required value="{{ f.get('code', unit.code if unit else '') }}"></label>
+  <label>Model <input name="model" maxlength="60" required value="{{ f.get('model', unit.model if unit else '') }}"></label>
+  <label>Kapasitas <input name="storage" maxlength="20" required value="{{ f.get('storage', unit.storage if unit else '') }}"></label>
+  <label>Warna <input name="color" maxlength="30" required value="{{ f.get('color', unit.color if unit else '') }}"></label>
+  <label>Tarif per hari (Rp) <input type="number" name="daily_price" min="1000" max="10000000" required value="{{ f.get('daily_price', unit.daily_price if unit else '') }}"></label>
+  {% if unit and unit.status != 'disewa' %}<label>Status <select name="status">
+    {% for s in ['tersedia','servis'] %}<option {% if unit.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>{% endif %}
+  <div><button>Simpan</button> <a class="btn ghost" href="{{ url_for('units') }}">Batal</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Unit iPhone{% endblock %}
+{% block content %}
+<header><div><h1>Unit iPhone</h1><p class="muted">{{ 'Kelola armada dan tarif sewa.' if can('unit.manage') else 'Mode baca saja: Staff tidak dapat mengubah unit atau tarif.' }}</p></div>
+{% if can('unit.manage') %}<a class="btn" href="{{ url_for('unit_new') }}">+ Tambah unit</a>{% endif %}</header>
+<div class="scroll"><table>
+  <tr><th>Kode</th><th>Model</th><th>Kapasitas</th><th>Warna</th><th>Tarif/hari</th><th>Status</th>{% if can('unit.manage') %}<th>Aksi</th>{% endif %}</tr>
+  {% for u in units %}
+  <tr><td>{{ u.code }}</td><td><strong>{{ u.model }}</strong></td><td>{{ u.storage }}</td><td>{{ u.color }}</td>
+    <td>{{ u.daily_price|rupiah }}</td><td><span class="badge {{ u.status }}">{{ u.status }}</span></td>
+    {% if can('unit.manage') %}<td class="actions"><a class="btn mini ghost" href="{{ url_for('unit_edit', unit_id=u.id) }}">Ubah</a>
+      <form method="post" action="{{ url_for('unit_delete', unit_id=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="mini danger">Hapus</button></form></td>{% endif %}
+  </tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Pelanggan{% endblock %}
+{% block content %}
+<header><div><h1>Pelanggan</h1><p class="muted">{{ 'NIK ditampilkan penuh untuk Admin.' if can('customer.view_nik') else 'NIK disamarkan untuk Staff (least privilege).' }}</p></div>
+<a class="btn" href="{{ url_for('customer_new') }}">+ Tambah pelanggan</a></header>
+<div class="scroll"><table>
+  <tr><th>Nama</th><th>NIK</th><th>No. HP</th><th>Alamat</th><th>Aksi</th></tr>
+  {% for c in customers %}
+  <tr><td><strong>{{ c.name }}</strong></td><td class="mono">{{ c.nik|mask_nik }}</td><td>{{ c.phone }}</td><td>{{ c.address }}</td>
+    <td class="actions"><a class="btn mini ghost" href="{{ url_for('customer_edit', customer_id=c.id) }}">Ubah</a>
+    {% if can('customer.delete') %}<form method="post" action="{{ url_for('customer_delete', customer_id=c.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="mini danger">Hapus</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="5" class="muted">Belum ada pelanggan.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

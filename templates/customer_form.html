@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Form Pelanggan{% endblock %}
+{% block content %}
+<h1>{{ 'Ubah' if customer else 'Tambah' }} pelanggan</h1>
+<form method="post" class="panel stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% set f = request.form %}
+  <label>Nama <input name="name" maxlength="80" required value="{{ f.get('name', customer.name if customer else '') }}"></label>
+  {% if not customer or can('customer.view_nik') %}
+  <label>NIK (16 digit) <input name="nik" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" required value="{{ f.get('nik', customer.nik if customer else '') }}"></label>
+  {% else %}<label>NIK <input value="{{ customer.nik|mask_nik }}" disabled></label>{% endif %}
+  <label>No. HP <input name="phone" pattern="\+?[0-9]{9,15}" maxlength="16" required value="{{ f.get('phone', customer.phone if customer else '') }}"></label>
+  <label>Alamat <input name="address" maxlength="200" required value="{{ f.get('address', customer.address if customer else '') }}"></label>
+  <div><button>Simpan</button> <a class="btn ghost" href="{{ url_for('customers') }}">Batal</a></div>
+</form>
+{% endblock %}

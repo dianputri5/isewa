@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block content %}
+<header class="page-head">
+  <div>
+    <h1>Dashboard {{ 'Admin' if user.role == 'admin' else 'User' }}</h1>
+    <p class="muted">Halo, {{ user.username }}. Ringkasan operasional hari ini ({{ today }}).</p>
+  </div>
+  <div class="tools">
+    {% if can('rental.create') %}<a class="btn" href="{{ url_for('rental_new') }}">+ Sewa baru</a>{% endif %}
+    {% if can('rental.read') %}
+    <a class="icon-btn" href="{{ url_for('rentals') }}" title="{{ stats.terlambat }} sewa terlambat" aria-label="Notifikasi: {{ stats.terlambat }} sewa terlambat">
+      {{ icon('bell') }}{% if stats.terlambat %}<i class="dot"></i>{% endif %}
+    </a>
+    {% endif %}
+    <span class="avatar lg" title="{{ user.username }}" aria-hidden="true">{{ icon('user') }}</span>
+  </div>
+</header>
+
+<div class="cards">
+  <div class="card stat"><span class="s-ico c-purple">{{ icon('cube') }}</span><span class="s-label">Total Unit</span><b>{{ stats.total }}</b></div>
+  <div class="card stat"><span class="s-ico c-green">{{ icon('check') }}</span><span class="s-label">Tersedia</span><b>{{ stats.tersedia }}</b></div>
+  <div class="card stat"><span class="s-ico c-violet">{{ icon('clock') }}</span><span class="s-label">Sedang Disewa</span><b>{{ stats.disewa }}</b></div>
+  <div class="card stat"><span class="s-ico c-purple">{{ icon('wrench') }}</span><span class="s-label">Servis</span><b>{{ stats.servis }}</b></div>
+  {% if can('rental.read') %}<div class="card stat"><span class="s-ico c-coral">{{ icon('alert') }}</span><span class="s-label">Terlambat</span><b>{{ stats.terlambat }}</b></div>{% endif %}
+  {% if can('customer.read') %}<div class="card stat"><span class="s-ico c-pink">{{ icon('users') }}</span><span class="s-label">Pelanggan</span><b>{{ stats.pelanggan }}</b></div>{% endif %}
+</div>
+
+{% if revenue is not none %}
+<div class="card revenue">
+  <span class="s-ico c-pink big">{{ icon('trend') }}</span>
+  <div><span class="s-label">Total Pendapatan (Khusus Admin)</span><b>{{ revenue|rupiah }}</b></div>
+  <svg class="spark" viewBox="0 0 320 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#f08cc8" stop-opacity="0"/><stop offset=".55" stop-color="#f08cc8" stop-opacity=".9"/><stop offset="1" stop-color="#ffc2e6"/></linearGradient>
+      <linearGradient id="sf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f08cc8" stop-opacity=".18"/><stop offset="1" stop-color="#f08cc8" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M0 58 C40 56 70 60 105 52 S160 48 190 50 S240 40 265 22 S305 8 320 6 V70 H0Z" fill="url(#sf)"/>
+    <path d="M0 58 C40 56 70 60 105 52 S160 48 190 50 S240 40 265 22 S305 8 320 6" fill="none" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </svg>
+</div>
+{% endif %}
+
+{% if can('rental.read') %}
+<h2 class="section">Sewa aktif</h2>
+{% include "_rental_table.html" %}
+{% endif %}
+{% endblock %}

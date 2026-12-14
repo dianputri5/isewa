@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Transaksi Sewa{% endblock %}
+{% block content %}
+<header><div><h1>Transaksi Sewa</h1><p class="muted">Denda keterlambatan = jumlah hari terlambat × tarif harian.</p></div>
+<a class="btn" href="{{ url_for('rental_new') }}">+ Sewa baru</a></header>
+{% include "_rental_table.html" %}
+{% endblock %}

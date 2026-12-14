@@ -1,0 +1,5 @@
+<div class="scroll"><table>
+  <tr><th>Waktu (WIB)</th><th>User</th><th>IP</th><th>Aksi</th><th>Detail</th></tr>
+  {% for l in logs %}<tr><td class="mono">{{ l.at }}</td><td>{{ l.username }}</td><td class="mono">{{ l.ip }}</td>
+  <td><span class="badge {{ 'red' if 'GAGAL' in l.action or 'TOLAK' in l.action or 'KUNCI' in l.action else 'selesai' }}">{{ l.action }}</span></td><td>{{ l.detail }}</td></tr>{% endfor %}
+</table></div>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09070b">
+  <title>{% block title %}Dashboard{% endblock %} · iSewa</title>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/plus-jakarta-sans-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+{% from "_icons.html" import icon, logo %}
+<body class="{% if user %}role-{{ user.role }}{% else %}guest{% endif %}">
+{% if user %}
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('dashboard') }}" aria-label="iSewa, ke dashboard">{{ logo() }}<span>iSewa</span></a>
+  <nav aria-label="Menu utama">
+    {% macro link(endpoint, text, ico) %}<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}class="on" aria-current="page"{% endif %}>{{ icon(ico) }}<span>{{ text }}</span></a>{% endmacro %}
+    {{ link('dashboard', 'Dashboard', 'home') }}
+    {{ link('units', 'Unit iPhone', 'phone') }}
+    {% if can('customer.read') %}{{ link('customers', 'Pelanggan', 'users') }}{% endif %}
+    {% if can('rental.read') %}{{ link('rentals', 'Transaksi Sewa', 'receipt') }}{% endif %}
+    {% if can('user.manage') %}{{ link('admin_panel', 'Panel Admin', 'shield') }}{% endif %}
+    {% if can('log.read') %}{{ link('admin_logs', 'Log Aktivitas', 'activity') }}{% endif %}
+    {{ link('change_password', 'Ganti Password', 'key') }}
+  </nav>
+  <div class="me">
+    <div class="me-id">
+      <span class="avatar" aria-hidden="true">{{ icon('user') }}</span>
+      <div><strong>{{ user.username }}</strong><span class="chip">{{ user.role|upper }}</span></div>
+    </div>
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="ghost logout">{{ icon('logout') }}<span>Keluar</span></button>
+    </form>
+  </div>
+</aside>
+{% endif %}
+<main>
+  {% block flashes %}
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}" role="alert">{{ icon('alert-circle' if category == 'error' else ('check' if category == 'ok' else 'info')) }}<span>{{ message }}</span></div>
+    {% endfor %}
+  {% endblock %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

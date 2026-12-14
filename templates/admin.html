@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Panel Admin{% endblock %}
+{% block content %}
+<h1>Panel Admin</h1><p class="muted">Kelola pengguna dan hak akses. Hanya role ADMIN.</p>
+<h2>Pengguna</h2>
+<div class="scroll"><table>
+  <tr><th>Username</th><th>Role</th><th>Status</th><th>Gagal login</th><th>Aksi</th></tr>
+  {% for u in users %}
+  <tr><td><strong>{{ u.username }}</strong></td><td><span class="chip">{{ u.role|upper }}</span></td>
+    <td><span class="badge {{ 'tersedia' if u.active else 'batal' }}">{{ 'aktif' if u.active else 'nonaktif' }}</span>{% if u.locked_until %} <span class="badge red">terkunci</span>{% endif %}</td>
+    <td>{{ u.failed_attempts }}</td>
+    <td>{% if u.id != user.id %}<form method="post" action="{{ url_for('user_toggle', user_id=u.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="mini ghost">{{ 'Nonaktifkan' if u.active else 'Aktifkan' }}</button></form>{% else %}akun Anda{% endif %}</td></tr>
+  {% endfor %}
+</table></div>
+<h2>Tambah pengguna</h2>
+<form method="post" action="{{ url_for('user_new') }}" class="panel row">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Username <input name="username" pattern="[a-z0-9_.]{3,30}" required></label>
+  <label>Password <input type="password" name="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+  <label>Role <select name="role"><option value="staff">Staff</option><option value="admin">Admin</option></select></label>
+  <button>Tambah</button>
+</form>
+<h2>Matriks hak akses (RBAC)</h2>
+<div class="scroll"><table>
+  <tr><th>Izin</th><th>Admin</th><th>Staff</th></tr>
+  {% for p in permissions.admin|sort %}<tr><td class="mono">{{ p }}</td><td class="yes">✔</td><td class="{{ 'yes' if p in permissions.staff else 'no' }}">{{ '✔' if p in permissions.staff else '✘' }}</td></tr>{% endfor %}
+</table></div>
+<h2>Aktivitas terbaru</h2>
+{% include "_log_table.html" %}
+{% endblock %}

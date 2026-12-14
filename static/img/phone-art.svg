@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 0 610 640" width="610" height="640" role="img" aria-label="Ilustrasi ponsel">
+  <defs>
+    <linearGradient id="swoosh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3a0d2"/>
+      <stop offset=".55" stop-color="#b9618f"/>
+      <stop offset="1" stop-color="#2a1220"/>
+    </linearGradient>
+    <linearGradient id="swoosh2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1220"/>
+      <stop offset="1" stop-color="#e98ac3"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a47790"/>
+      <stop offset=".35" stop-color="#6a4559"/>
+      <stop offset="1" stop-color="#251620"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a5f76"/>
+      <stop offset=".5" stop-color="#4b2f3f"/>
+      <stop offset="1" stop-color="#1c1018"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" x2="1">
+      <stop offset="0" stop-color="#f08cc8" stop-opacity=".25"/>
+      <stop offset=".5" stop-color="#ffb6e0"/>
+      <stop offset="1" stop-color="#f08cc8" stop-opacity=".35"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#5b5fa8"/>
+      <stop offset=".35" stop-color="#1c1c3a"/>
+      <stop offset="1" stop-color="#07060d"/>
+    </radialGradient>
+    <radialGradient id="floor" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f08cc8" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#f08cc8" stop-opacity="0"/>
+    </radialGradient>
+    <path id="spark" d="M0-1C.12-.32.32-.12 1 0 .32.12.12.32 0 1-.12.32-.32.12-1 0-.32-.12-.12-.32 0-1Z"/>
+  </defs>
+
+  <circle cx="300" cy="330" r="230" fill="url(#floor)"/>
+  <path d="M452 58A292 292 0 0 0 128 574A430 430 0 0 1 452 58Z" fill="url(#swoosh)"/>
+  <path d="M452 58A292 292 0 0 0 128 574" fill="none" stroke="#ffd0ea" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M520 470A190 190 0 0 1 330 618A300 300 0 0 0 520 470Z" fill="url(#swoosh2)"/>
+
+  <g transform="rotate(-6 285 340)">
+    <path d="M18 340A267 74 0 0 1 552 340" fill="none" stroke="url(#ring)" stroke-width="2.6" opacity=".7"/>
+  </g>
+
+  <g transform="translate(290 345) rotate(-14)">
+    <rect x="-113" y="-60" width="4" height="34" rx="2" fill="#8d6479"/>
+    <rect x="-113" y="-10" width="4" height="48" rx="2" fill="#8d6479"/>
+    <rect x="109" y="-30" width="4" height="68" rx="2" fill="#8d6479"/>
+    <rect x="-110" y="-232" width="220" height="464" rx="44" fill="url(#body)" stroke="#e8b5d3" stroke-opacity=".55" stroke-width="2.5"/>
+    <rect x="-103" y="-225" width="206" height="450" rx="38" fill="url(#glass)"/>
+    <rect x="-103" y="-225" width="206" height="450" rx="38" fill="url(#sheen)"/>
+
+    <rect x="-90" y="-210" width="106" height="110" rx="28" fill="#2d1c27" stroke="#c192ad" stroke-opacity=".5" stroke-width="2"/>
+    <g>
+      <circle cx="-62" cy="-182" r="21" fill="#140d13" stroke="#9a7389" stroke-width="2.5"/>
+      <circle cx="-62" cy="-182" r="14" fill="url(#lens)"/>
+      <circle cx="-67" cy="-188" r="3.5" fill="#fff" opacity=".5"/>
+      <circle cx="-62" cy="-130" r="21" fill="#140d13" stroke="#9a7389" stroke-width="2.5"/>
+      <circle cx="-62" cy="-130" r="14" fill="url(#lens)"/>
+      <circle cx="-67" cy="-136" r="3.5" fill="#fff" opacity=".5"/>
+      <circle cx="-12" cy="-156" r="21" fill="#140d13" stroke="#9a7389" stroke-width="2.5"/>
+      <circle cx="-12" cy="-156" r="14" fill="url(#lens)"/>
+      <circle cx="-17" cy="-162" r="3.5" fill="#fff" opacity=".5"/>
+      <circle cx="4" cy="-196" r="5" fill="#f4d9b5"/>
+      <circle cx="6" cy="-116" r="3.4" fill="#0d080c"/>
+    </g>
+    <rect x="-103" y="-225" width="206" height="450" rx="38" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="1.5"/>
+  </g>
+
+  <g transform="rotate(-6 285 340)">
+    <path d="M18 340A267 74 0 0 0 552 340" fill="none" stroke="url(#ring)" stroke-width="3.2"/>
+  </g>
+
+  <g fill="#f08cc8">
+    <use href="#spark" transform="translate(468 138) scale(30)"/>
+    <use href="#spark" transform="translate(92 468) scale(24)"/>
+    <use href="#spark" transform="translate(548 300) scale(14)"/>
+  </g>
+</svg>

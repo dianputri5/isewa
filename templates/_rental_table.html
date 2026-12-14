@@ -1,0 +1,19 @@
+<div class="scroll"><table>
+  <tr><th>#</th><th>Unit</th><th>Pelanggan</th><th>Mulai</th><th>Jatuh tempo</th><th>Biaya</th><th>Denda</th><th>Petugas</th><th>Status</th><th>Aksi</th></tr>
+  {% for r in rentals %}
+  <tr>
+    <td>{{ r.id }}</td>
+    <td><strong>{{ r.model }}</strong><br><span class="muted small">{{ r.code }}</span></td>
+    <td>{{ r.customer }}</td><td class="nw">{{ r.start_date }}</td><td class="nw">{{ r.due_date }}</td>
+    <td>{{ r.total|rupiah }}</td><td>{{ r.late_fee|rupiah }}</td><td>{{ r.officer or '-' }}</td>
+    <td>{% if r.status == 'aktif' and r.due_date < today %}<span class="badge red">terlambat</span>
+        {% else %}<span class="badge {{ r.status }}">{{ r.status }}</span>{% endif %}</td>
+    <td class="actions">
+      {% if r.status == 'aktif' %}
+        {% if can('rental.return') %}<form method="post" action="{{ url_for('rental_return', rental_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="mini">Kembalikan</button></form>{% endif %}
+        {% if can('rental.cancel') %}<form method="post" action="{{ url_for('rental_cancel', rental_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="mini danger">Batalkan</button></form>{% endif %}
+      {% else %}-{% endif %}
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="10" class="muted">Belum ada transaksi.</td></tr>{% endfor %}
+</table></div>

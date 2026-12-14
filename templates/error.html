@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="denied">
+  <b>{{ code }}</b><h1>{{ title|upper }}</h1><p>{{ message }}</p>
+  {% if user %}<p class="muted">Login sebagai <strong>{{ user.username }}</strong> ({{ user.role|upper }}).</p>{% endif %}
+  <a class="btn" href="{{ url_for('dashboard') }}">Kembali</a>
+</section>
+{% endblock %}

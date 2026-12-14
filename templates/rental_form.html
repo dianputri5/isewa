@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sewa Baru{% endblock %}
+{% block content %}
+<h1>Sewa baru</h1>
+<form method="post" class="panel stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Unit tersedia <select name="unit_id" required>
+    {% for u in units %}<option value="{{ u.id }}">{{ u.code }} · {{ u.model }} {{ u.storage }} · {{ u.daily_price|rupiah }}/hari</option>{% endfor %}</select></label>
+  <label>Pelanggan <select name="customer_id" required>
+    {% for c in customers %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+  <label>Lama sewa (hari) <input type="number" name="days" min="1" max="30" value="1" required></label>
+  {% if not customers %}<p class="muted">Tambahkan pelanggan terlebih dahulu.</p>{% endif %}
+  <div><button {% if not customers or not units %}disabled{% endif %}>Buat transaksi</button> <a class="btn ghost" href="{{ url_for('rentals') }}">Batal</a></div>
+</form>
+{% endblock %}
